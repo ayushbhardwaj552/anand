@@ -1,0 +1,99 @@
+num_symbols = 1000;       // Number of QPSK symbols
+snr_db = 20;              // SNR in dB
+// 2. Random Bits
+random_bits = grand(1, 2*num_symbols, "uin", 0, 1);
+// QPSK uses 2 bits per symbol
+// 3. QPSK Mapping (Gray Code)
+I = 2*random_bits(1:2:$-1) - 1;  // In-phase bit → {-1, +1}
+Q = 2*random_bits(2:2:$)   - 1;  // Quadrature bit → {-1, +1}
+tx_symbols = (I + %i*Q) / sqrt(2);   // Normalized QPSK symbols
+// 4. SNR and Noise Power
+linear_snr = 10^(snr_db/10);   // Convert dB → linear
+noise_power = 10/ linear_snr;  // Noise Power = 1/SNR
+// 5. AWGN Noise
+noise = sqrt(noise_power/2) * (rand(1, num_symbols) + %i*rand(1, num_symbols));
+// 6. QPSK with Noise
+rx_symbols = tx_symbols + noise;
+// 7. Plotting (3 Subplots)
+figure();
+// Helper function to draw axes
+function draw_axes()
+    plot([-2 2], [0 0], 'k-');   // X-axis
+    plot([0 0], [-2 2], 'k-');   // Y-axis
+endfunction;
+
+// ====== Subplot 1: QPSK Without Noise ======
+subplot(3,1,1);
+plot(real(tx_symbols), imag(tx_symbols), 'b.');
+draw_axes();
+title("QPSK Symbols (No Noise)");
+xlabel("In-Phase"); ylabel("Quadrature");
+xgrid();
+a = gca(); a.data_bounds = [-2 -2; 2 2];
+
+// ====== Subplot 2: AWGN Noise Only ======
+subplot(3,1,2);
+plot(real(noise), imag(noise), 'g.');
+draw_axes();
+title("AWGN Noise Samples");
+xlabel("Real Part"); ylabel("Imag Part");
+xgrid();
+a = gca(); a.data_bounds = [-2 -2; 2 2];
+
+// ====== Subplot 3: QPSK With Noise ======
+subplot(3,1,3);
+plot(real(rx_symbols), imag(rx_symbols), 'm.');
+draw_axes();
+title("QPSK Constellation with AWGN");
+xlabel("In-Phase"); ylabel("Quadrature");
+xgrid();
+a = gca(); a.data_bounds = [-2 -2; 2 2];num_symbols = 1000;       // Number of QPSK symbols
+snr_db = 20;              // SNR in dB
+// 2. Random Bits
+random_bits = grand(1, 2*num_symbols, "uin", 0, 1);
+// QPSK uses 2 bits per symbol
+// 3. QPSK Mapping (Gray Code)
+I = 2*random_bits(1:2:$-1) - 1;  // In-phase bit → {-1, +1}
+Q = 2*random_bits(2:2:$)   - 1;  // Quadrature bit → {-1, +1}
+tx_symbols = (I + %i*Q) / sqrt(2);   // Normalized QPSK symbols
+// 4. SNR and Noise Power
+linear_snr = 10^(snr_db/10);   // Convert dB → linear
+noise_power = 10/ linear_snr;  // Noise Power = 1/SNR
+// 5. AWGN Noise
+noise = sqrt(noise_power/2) * (rand(1, num_symbols) + %i*rand(1, num_symbols));
+// 6. QPSK with Noise
+rx_symbols = tx_symbols + noise;
+// 7. Plotting (3 Subplots)
+figure();
+// Helper function to draw axes
+function draw_axes()
+    plot([-2 2], [0 0], 'k-');   // X-axis
+    plot([0 0], [-2 2], 'k-');   // Y-axis
+endfunction;
+
+// ====== Subplot 1: QPSK Without Noise ======
+subplot(3,1,1);
+plot(real(tx_symbols), imag(tx_symbols), 'b.');
+draw_axes();
+title("QPSK Symbols (No Noise)");
+xlabel("In-Phase"); ylabel("Quadrature");
+xgrid();
+a = gca(); a.data_bounds = [-2 -2; 2 2];
+
+// ====== Subplot 2: AWGN Noise Only ======
+subplot(3,1,2);
+plot(real(noise), imag(noise), 'g.');
+draw_axes();
+title("AWGN Noise Samples");
+xlabel("Real Part"); ylabel("Imag Part");
+xgrid();
+a = gca(); a.data_bounds = [-2 -2; 2 2];
+
+// ====== Subplot 3: QPSK With Noise ======
+subplot(3,1,3);
+plot(real(rx_symbols), imag(rx_symbols), 'm.');
+draw_axes();
+title("QPSK Constellation with AWGN");
+xlabel("In-Phase"); ylabel("Quadrature");
+xgrid();
+a = gca(); a.data_bounds = [-2 -2; 2 2];
